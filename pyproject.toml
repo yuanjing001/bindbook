@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reader-helper"
+version = "0.1.0"
+description = "Turn article links into EPUB files on iCloud, ready for WeChat Reading"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "trafilatura>=2.0",
+    "requests>=2.31",
+    "lxml>=4.9",
+    "Pillow>=10.0",
+    "markdownify>=0.13",
+]
+
+[project.scripts]
+reader-helper = "reader_helper.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
