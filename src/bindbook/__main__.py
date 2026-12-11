@@ -1,4 +1,4 @@
-"""Allow `python -m reader_helper`."""
+"""Allow `python -m bindbook`."""
 
 import sys
 

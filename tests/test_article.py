@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from reader_helper.article import extract_article
+from bindbook.article import extract_article
 
 HTML = """<html><head>
 <title>深入理解事件循环 - 阮一峰的网络日志</title>

@@ -3,8 +3,8 @@ from __future__ import annotations
 import zipfile
 from xml.etree import ElementTree
 
-from reader_helper.epub import EpubBuilder
-from reader_helper.layout import build_xhtml, build_title_page
+from bindbook.epub import EpubBuilder
+from bindbook.layout import build_xhtml, build_title_page
 
 
 def _builder() -> EpubBuilder:

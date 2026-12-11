@@ -4,9 +4,9 @@ import zipfile
 
 import pytest
 
-import reader_helper.pipeline as pipeline
-from reader_helper.config import Settings
-from reader_helper.net import FetchResult
+import bindbook.pipeline as pipeline
+from bindbook.config import Settings
+from bindbook.net import FetchResult
 
 from .conftest import RENDERED_HTML, SAMPLE_HTML
 
@@ -107,7 +107,7 @@ def test_force_regenerates_in_place(tmp_path, monkeypatch):
 
 def _fake_render(monkeypatch, html: str = RENDERED_HTML):
     """Install a stub renderer that records the URLs it was asked to load."""
-    from reader_helper.render import RenderResult
+    from bindbook.render import RenderResult
 
     calls: list[str] = []
 

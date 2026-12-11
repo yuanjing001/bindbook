@@ -1,6 +1,6 @@
-# reader-helper
+# bindbook
 
-把看到的文章链接变成 EPUB，存进 iCloud，然后让微信读书导入它、用语音朗读出来。
+把看到的文章链接**装订成一本书**——存进 iCloud，用微信读书读、用语音听。
 
 ## 工作流程
 
@@ -36,16 +36,16 @@ TXT / EPUB / PDF / DOC / DOCX / MOBI / AZW3，**不包含 Markdown**。
 浏览器兜底优先用你系统里已装的 Google Chrome，所以不用额外下载浏览器；
 只有没装 Chrome 时才需要 `playwright install chromium` 兜底。
 
-装好后直接用 `./rh`。
+装好后直接用 `./bindbook`。
 
 ## 用法
 
 ```bash
-./rh https://example.com/article      # 导入一篇文章
-./rh URL1 URL2                        # 一次导入多篇
-./rh --watch                          # 常驻：复制到链接就自动导入
-./rh --list                           # 查看已导入的书
-./rh --open                           # 在 Finder 里打开输出目录
+./bindbook https://example.com/article      # 导入一篇文章
+./bindbook URL1 URL2                        # 一次导入多篇
+./bindbook --watch                          # 常驻：复制到链接就自动导入
+./bindbook --list                           # 查看已导入的书
+./bindbook --open                           # 在 Finder 里打开输出目录
 ```
 
 常用选项：
@@ -137,7 +137,7 @@ cookie 都会被拦。
 3. 每篇约 5～8 秒，442 篇大约 45 分钟
 
 中间任何时候中断都不会丢进度——每抓完一篇就写进
-`~/.cache/reader-helper/collections/<hash>/`，重跑同一命令会跳过已抓的。
+`~/.cache/bindbook/collections/<hash>/`，重跑同一命令会跳过已抓的。
 缓存故意放在 iCloud 之外：它体积不小、可以随时重新生成，放进去只会拖慢同步。
 
 ### 常用选项
@@ -177,14 +177,14 @@ cookie 都会被拦。
 渲染时会自动移除登录弹窗、遮罩层这类浮层——否则它们会抢走正文。
 
 ```bash
-./rh --render URL     # 强制渲染
-./rh --no-render URL  # 禁用渲染，只用 HTTP
+./bindbook --render URL     # 强制渲染
+./bindbook --no-render URL  # 禁用渲染，只用 HTTP
 ```
 
 ## 剪贴板监听
 
 ```bash
-./rh --watch
+./bindbook --watch
 ```
 
 常驻前台，复制任何一个文章链接就会自动抓取并入库（`Ctrl+C` 退出）。
@@ -192,7 +192,7 @@ cookie 都会被拦。
 
 ## 配置
 
-`~/.config/reader-helper/config.json`（不存在就用默认值）：
+`~/.config/bindbook/config.json`（不存在就用默认值）：
 
 ```json
 {
@@ -233,7 +233,7 @@ cookie 都会被拦。
 代码结构：
 
 ```
-src/reader_helper/
+src/bindbook/
   cli.py        命令行入口
   pipeline.py   导入主流程
   net.py        抓取与编码识别

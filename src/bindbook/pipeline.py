@@ -156,7 +156,7 @@ def import_article(
     root = layout.parse_fragment(article.html)
     layout.sanitize(root)
 
-    with tempfile.TemporaryDirectory(prefix="reader-helper-") as staging:
+    with tempfile.TemporaryDirectory(prefix="bindbook-") as staging:
         downloaded: dict[str, assets.ImageAsset] = {}
         if settings.keep_images:
             notify("downloading images")

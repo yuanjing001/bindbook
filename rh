@@ -1,10 +1,3 @@
 #!/usr/bin/env bash
-# Launcher for reader-helper. Prefers the project virtualenv.
-set -euo pipefail
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PY="$HERE/.venv/bin/python"
-if [[ ! -x "$PY" ]]; then
-  PY="$(command -v python3)"
-fi
-export PYTHONPATH="$HERE/src${PYTHONPATH:+:$PYTHONPATH}"
-exec "$PY" -m reader_helper "$@"
+# Backwards-compatible alias for the old command name.
+exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/bindbook" "$@"

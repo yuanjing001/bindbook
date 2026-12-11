@@ -1,4 +1,4 @@
-"""Command line interface for reader-helper."""
+"""Command line interface for bindbook."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ EPILOG = """\
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="rh",
+        prog="bindbook",
         description="把文章链接转成 EPUB，存进 iCloud 供微信读书导入朗读。",
         epilog=EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -268,7 +268,7 @@ def _run_collection(args: argparse.Namespace, settings: Settings) -> int:
     # The cache stays out of iCloud: it is large, regenerable, and would
     # otherwise be synced on every run.
     cache_root = Path(
-        os.environ.get("READER_HELPER_CACHE", Path.home() / ".cache" / "reader-helper")
+        os.environ.get("READER_HELPER_CACHE", Path.home() / ".cache" / "bindbook")
     )
     cache_dir = cache_root / "collections" / hashlib.sha1(
         args.collection.encode("utf-8")

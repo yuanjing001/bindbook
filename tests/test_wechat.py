@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from reader_helper.wechat import _is_blocked, _parse_article
+from bindbook.wechat import _is_blocked, _parse_article
 
 PAGE = """<html><head><meta property="og:title" content="文章标题"></head>
 <body><div id="js_content"><p>第一段</p><h2>小标题</h2><p>第二段</p></div></body></html>"""

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from reader_helper.store import BookEntry, Store, normalize_url, safe_stem
+from bindbook.store import BookEntry, Store, normalize_url, safe_stem
 
 
 def test_normalize_url_strips_tracking_params():
@@ -50,7 +50,7 @@ def test_store_unique_stem_avoids_collisions(tmp_path):
 
 
 def test_entry_id_is_stable_and_url_derived():
-    from reader_helper.store import entry_id
+    from bindbook.store import entry_id
 
     url = normalize_url("https://example.com/a?utm_source=x")
     assert entry_id(url) == entry_id("https://example.com/a")

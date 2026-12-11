@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from reader_helper.md import (
+from bindbook.md import (
     build_markdown_document,
     build_text_document,
     html_to_markdown,

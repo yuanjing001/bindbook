@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from reader_helper.collection import parse_outline
+from bindbook.collection import parse_outline
 
 PAGE = """<html><head><title>译文汇总</title>
 <meta property="og:title" content="译文汇总"></head>

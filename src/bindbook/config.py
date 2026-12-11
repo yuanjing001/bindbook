@@ -14,7 +14,7 @@ ICLOUD_DRIVE_ROOT = (
 DEFAULT_OUTPUT_DIRNAME = "微信读书"
 
 CONFIG_DIR = Path(
-    os.environ.get("READER_HELPER_HOME", Path.home() / ".config" / "reader-helper")
+    os.environ.get("READER_HELPER_HOME", Path.home() / ".config" / "bindbook")
 )
 CONFIG_PATH = CONFIG_DIR / "config.json"
 

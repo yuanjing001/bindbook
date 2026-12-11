@@ -3,9 +3,9 @@ from __future__ import annotations
 import zipfile
 from xml.etree import ElementTree
 
-from reader_helper.book import Book, BookChapter, build_epub, build_markdown, make_chapter
-from reader_helper.collection import OutlineEntry
-from reader_helper.wechat import FetchedArticle
+from bindbook.book import Book, BookChapter, build_epub, build_markdown, make_chapter
+from bindbook.collection import OutlineEntry
+from bindbook.wechat import FetchedArticle
 
 
 def _chapters() -> list[BookChapter]:

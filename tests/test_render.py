@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from reader_helper.render import Renderer, RenderResult, RenderUnavailable
+from bindbook.render import Renderer, RenderResult, RenderUnavailable
 
 from .conftest import RENDERED_HTML
 
@@ -27,7 +27,7 @@ def test_renderer_is_not_started_until_needed():
 
 
 def test_strip_overlays_script_removes_modals():
-    from reader_helper.render import _STRIP_OVERLAYS_JS
+    from bindbook.render import _STRIP_OVERLAYS_JS
 
     assert "role=\"dialog\"" in _STRIP_OVERLAYS_JS or "role=\\\"dialog\\\"" in _STRIP_OVERLAYS_JS
     assert "modal" in _STRIP_OVERLAYS_JS

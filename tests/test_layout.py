@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from reader_helper import layout
+from bindbook import layout
 
 
 def test_split_chapters_on_headings():

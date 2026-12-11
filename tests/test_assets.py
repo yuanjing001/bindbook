@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from reader_helper.assets import optimize_image, sniff_media_type
+from bindbook.assets import optimize_image, sniff_media_type
 
 pillow = None
 try:

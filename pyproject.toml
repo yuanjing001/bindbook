@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "reader-helper"
+name = "bindbook"
 version = "0.1.0"
-description = "Turn article links into EPUB files on iCloud, ready for WeChat Reading"
+description = "Bind article links into EPUB and Markdown books for WeChat Reading"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -17,7 +17,8 @@ dependencies = [
 ]
 
 [project.scripts]
-reader-helper = "reader_helper.cli:main"
+bindbook = "bindbook.cli:main"
+rh = "bindbook.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
